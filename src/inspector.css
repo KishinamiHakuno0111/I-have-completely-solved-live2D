@@ -50,8 +50,22 @@ h1 span {
 h2 {
   font-size: 16px;
 }
-a {
+nav {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#language {
+  border: 1px solid #c3d2e3;
+  background: white;
+  color: #164c8a;
+  min-width: 70px;
+}
+#language:hover {
+  background: #e2ecfb;
+}
+a {
   color: #125cbb;
   text-decoration: none;
   font-weight: 600;
@@ -189,7 +203,7 @@ button.accent:hover {
 }
 #axes label {
   display: grid;
-  grid-template-columns: 3em 1fr 4em;
+  grid-template-columns: 4em minmax(0, 1fr) 4em;
   min-height: 36px;
   gap: 8px;
   font-size: 13px;
@@ -296,6 +310,25 @@ output {
     inset: 50px 0 48px;
   }
 }
+@media (max-width: 520px) {
+  h1 span {
+    display: none;
+  }
+  nav {
+    gap: 8px;
+  }
+  #language {
+    min-width: 60px;
+    padding-inline: 7px;
+  }
+  .topbar button {
+    padding-inline: 8px;
+  }
+  #parts button {
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}
 @media (max-width: 359px) {
   #parts {
     grid-template-columns: 1fr;
@@ -303,8 +336,12 @@ output {
   .topbar button {
     padding: 6px;
   }
-  h1 span {
-    display: none;
+  .topbar {
+    padding-inline: 6px;
+  }
+  .topbar label {
+    gap: 0;
+    font-size: 12px;
   }
 }
 @media (max-height: 540px) {

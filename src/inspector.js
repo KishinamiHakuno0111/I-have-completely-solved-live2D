@@ -56,16 +56,29 @@ const shortNames = [
   '双手和碗',
   '米粒',
 ];
+const englishParts = [
+  'Whale tail', 'Back hair L', 'Back hair R', 'Neck', 'Outfit',
+  'Left fin', 'Right fin', 'Face', 'Fringe', 'Left lock', 'Right lock',
+  'Headband', 'Cowlick', 'Hands & bowl', 'Rice grain',
+];
 const axes = [
-  ['yaw', '转头', 9, '°'],
-  ['pitch', '点头', 6, '°'],
-  ['roll', '侧倾', 6, '°'],
-  ['breath', '呼吸', 100, '%'],
-  ['tail', '摆尾', 13, '°'],
+  ['yaw', '转头', 9, '°', 'Turn'],
+  ['pitch', '点头', 6, '°', 'Nod'],
+  ['roll', '侧倾', 6, '°', 'Tilt'],
+  ['breath', '呼吸', 100, '%', 'Breath'],
+  ['tail', '摆尾', 13, '°', 'Tail'],
 ];
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('canvas');
 const params = {};
+const requested = new URLSearchParams(location.search).get('lang');
+let english = requested === 'en' || (requested !== 'zh' && !/^zh/i.test(navigator.language));
+let errorKey = '';
+const messages = {
+  webgl: ['此预览需要 WebGL2。可点击上方链接观看动图。', 'This inspector needs WebGL2. Use the link above to watch the GIF.'],
+  lost: ['绘图上下文已丢失，请重新加载，或点击上方链接查看动图。', 'The graphics context was lost. Reload this page or watch the GIF above.'],
+  setup: ['网格载入失败。请重新加载，或点击上方链接查看动图。', 'The meshes could not load. Reload this page or watch the GIF above.'],
+};
 let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let selected = -1,
   camera = 'half',
@@ -76,8 +89,35 @@ const vertices = exampleRig.parts.map(makeGrid);
 const counts = vertices.map((g) => g.tri.length / 3);
 const angles = Math.PI / 180;
 
+function localize() {
+  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.title = english ? 'Da Fei Yu · Mesh inspector' : '大肥鱼 · 网格拆解';
+  $('#language').lang = english ? 'zh-CN' : 'en';
+  $('#language').textContent = english ? '中文' : 'English';
+  for (const el of document.querySelectorAll('[data-en]')) {
+    el.dataset.zh ??= el.textContent.trim();
+    el.textContent = english ? el.dataset.en : el.dataset.zh;
+  }
+  for (const el of document.querySelectorAll('[data-aria-en]')) {
+    el.dataset.ariaZh ??= el.getAttribute('aria-label');
+    el.setAttribute('aria-label', english ? el.dataset.ariaEn : el.dataset.ariaZh);
+  }
+  if (errorKey) $('#fault').textContent = messages[errorKey][Number(english)];
+  setPlaying(playing);
+  if ($('#parts').childElementCount) describe();
+}
+$('#language').onclick = () => {
+  english = !english;
+  localize();
+  // Preserve camera, animation and manual pose while updating the shareable URL.
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', english ? 'en' : 'zh');
+    history.replaceState(null, '', url);
+  }
+};
+
 function compile() {
-  if (!gl) throw Error('此预览需要 WebGL2。可点击上方链接观看动图。');
   const program = gl.createProgram();
   for (const [type, code] of [
     [gl.VERTEX_SHADER, headVertex],
@@ -141,14 +181,20 @@ function describe() {
   [...$('#parts').children].forEach((btn, i) =>
     btn.setAttribute('aria-pressed', String(i === selected)),
   );
-  $('#label').textContent = p ? p.label + ' · ' + p.name : '全部 15 个部件';
-  $('#stats').textContent = p
-    ? '网格步长 ' + gridSteps[p.id] + ' px  /  补边上限 ' + p.extend + ' px'
-    : counts.reduce((a, b) => a + b, 0).toLocaleString('en-US') + ' 个三角形';
+  if (p) {
+    $('#label').textContent = (english ? englishParts[p.id] : p.label) + ' · ' + p.name;
+    $('#stats').textContent = english
+      ? 'Grid step ' + gridSteps[p.id] + ' px  /  Max overlap ' + p.extend + ' px'
+      : '网格步长 ' + gridSteps[p.id] + ' px  /  补边上限 ' + p.extend + ' px';
+  } else {
+    $('#label').textContent = english ? 'All 15 parts' : '全部 15 个部件';
+    $('#stats').textContent = counts.reduce((a, b) => a + b, 0).toLocaleString('en-US')
+      + (english ? ' triangles' : ' 个三角形');
+  }
 }
 function setPlaying(value) {
   playing = value;
-  $('#play').textContent = playing ? '暂停' : '自动演示';
+  $('#play').textContent = english ? (playing ? 'Pause' : 'Play') : (playing ? '暂停' : '自动演示');
 }
 function setAxis(key, value) {
   const node = params[key];
@@ -156,7 +202,7 @@ function setAxis(key, value) {
   node.output.value = Number(node.slider.value).toFixed(node.unit === '°' ? 1 : 0) + node.unit;
 }
 function controls(render) {
-  for (const [key, label, limit, unit] of axes) {
+  for (const [key, label, limit, unit, en] of axes) {
     const row = document.createElement('label');
     const slider = document.createElement('input');
     Object.assign(slider, {
@@ -167,8 +213,12 @@ function controls(render) {
       value: 0,
     });
     const output = document.createElement('output');
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    caption.dataset.en = en;
     slider.setAttribute('aria-label', label);
-    row.append(label, slider, output);
+    slider.dataset.ariaEn = en;
+    row.append(caption, slider, output);
     $('#axes').append(row);
     params[key] = { slider, output, unit };
     setAxis(key, 0);
@@ -184,7 +234,10 @@ function controls(render) {
     icon.style.backgroundColor = colors[id];
     const number = document.createElement('small');
     number.textContent = String(id).padStart(2, '0');
-    btn.append(icon, number, shortNames[id]);
+    const name = document.createElement('span');
+    name.textContent = shortNames[id];
+    name.dataset.en = englishParts[id];
+    btn.append(icon, number, name);
     btn.onclick = () => {
       selected = selected === id ? -1 : id;
       if (selected === 0) $('[data-cam="full"]').click();
@@ -215,8 +268,7 @@ function controls(render) {
     for (const [key] of axes) setAxis(key, 0);
     render();
   };
-  setPlaying(playing);
-  describe();
+  localize();
 }
 
 async function start() {
@@ -267,14 +319,24 @@ async function start() {
   }
   requestAnimationFrame(tick);
 }
-function fault(e) {
+function fault(key) {
+  errorKey = key;
   $('#fault').hidden = false;
-  $('#fault').textContent = e.message;
+  $('#fault').textContent = messages[key][Number(english)];
+  for (const el of document.querySelectorAll('main button, main input')) el.disabled = true;
 }
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
   setPlaying(false);
-  fault(new Error('绘图上下文已丢失，请重新加载，或点击上方链接查看动图。'));
+  fault('lost');
 });
 canvas.addEventListener('webglcontextrestored', () => location.reload());
-start().catch(fault);
+localize();
+if (gl) {
+  start().catch((e) => {
+    console.error(e);
+    fault('setup');
+  });
+} else {
+  fault('webgl');
+}
