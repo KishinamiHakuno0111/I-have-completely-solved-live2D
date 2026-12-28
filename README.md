@@ -2,6 +2,8 @@
 
 **[在线体验交互式网格查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh)** · **[Try the mesh inspector](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=en)** · [English README](docs/english.md)
 
+[MIT 开源代码](LICENSE) · [角色与美术素材不在授权范围内](NOTICE.md)
+
 **大肥鱼说话的时候，盯住她嘴角那粒米。** 嘴巴张开，米粒跟着脸颊走。她低头时，手和碗一起动，领口留在肩上。
 
 ![大肥鱼的 WebGL2 试演实录，先眨单眼说话，再切全身歪头摆尾](media/dafeiyu.gif)
@@ -50,4 +52,6 @@
 
 ## 素材与授权
 
-大肥鱼是本次技术演示使用的二创形象。公开展示不代表授予角色或美术的再分发、商用许可。仓库没有附带开源许可证。
+本项目的**原创代码**按 [MIT 许可证](LICENSE) 开源。复制或分发代码的全部或实质性部分时，请保留版权声明和许可声明。
+
+大肥鱼是本次技术演示使用的二创形象。**角色、原画、贴图、遮罩、绑定数据、演示音视频及其他非代码内容不在 MIT 授权范围内**，包括嵌入源文件的美术素材。详见[中英文授权范围说明](NOTICE.md)。

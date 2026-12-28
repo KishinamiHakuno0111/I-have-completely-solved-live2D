@@ -2,6 +2,8 @@
 
 **[Try the interactive mesh inspector](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=en)** · [中文首页](../README.md) · [Source](../src/)
 
+[MIT-licensed code](../LICENSE) · [Characters and artwork are excluded](../NOTICE.md)
+
 Watch the grain of rice at the corner of Da Fei Yu’s mouth. It stays on her cheek when her mouth opens. The hands move with the bowl. Her collar stays with her shoulders when she tilts her head.
 
 ![Da Fei Yu winks, talks and swishes her tail in a recording of the R1 player](../media/dafeiyu.gif)
@@ -43,4 +45,6 @@ The standalone R1 recording uses text and punctuation to time its mouth movement
 
 ## Artwork and permissions
 
-Da Fei Yu is a fan interpretation used for this technical demonstration. Public display does not grant permission to redistribute or commercially use the character or artwork. The repository includes no open-source license.
+The [MIT License](../LICENSE) applies **only to the original code**. Keep the copyright and permission notices in all copies or substantial portions of that code.
+
+Da Fei Yu is a fan interpretation used for this technical demonstration. **Characters, artwork, textures, masks, rig data, demo recordings and other non-code content are excluded**, including art embedded in source files. See the [license scope](../NOTICE.md) for details.
