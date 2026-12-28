@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>大肥鱼 · 网格拆解</title>
+    <link rel="stylesheet" href="src/inspector.css" />
+    <script defer src="example/rig.js"></script>
+    <script defer src="example/masks.js"></script>
+    <script defer src="src/grid.js"></script>
+    <script defer src="src/head.vert.js"></script>
+    <script defer src="src/inspector.js"></script>
+  </head>
+  <body>
+    <header>
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="#1563da" />
+        <path
+          d="M6 27C8 16 21 15 27 23Q33 30 37 20Q31 20 30 15Q35 13 38 17Q41 13 45 16Q43 21 39 21C38 39 13 42 6 27"
+          fill="#d3f7ff"
+        />
+        <circle cx="14" cy="25" r="1.6" fill="#104599" />
+        <path
+          d="M20 15Q20 10 16 11M23 15Q25 9 29 11"
+          stroke="#d3f7ff"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <h1>大肥鱼 <span>网格拆解</span></h1>
+      <a href="media/dafeiyu.gif" target="_blank" rel="noopener">看原片动图 ↗</a>
+    </header>
+    <main>
+      <section id="stage" aria-label="动态网格">
+        <canvas aria-label="大肥鱼 R1 的运动分区，颜色代表独立网格"></canvas>
+        <div class="topbar">
+          <div id="camera" role="group" aria-label="镜头">
+            <button data-cam="full" aria-pressed="false">全身</button>
+            <button data-cam="half" aria-pressed="true">半身</button>
+            <button data-cam="face" aria-pressed="false">头颈</button>
+          </div>
+          <label><input id="wire" type="checkbox" checked /> 网格线</label>
+        </div>
+        <p id="fault" role="status" hidden></p>
+        <footer><strong id="label"></strong><span id="stats"></span></footer>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>姿态</h2>
+          <div><button id="reset">归零</button><button id="play" class="accent">暂停</button></div>
+        </div>
+        <div id="axes"></div>
+        <div class="row">
+          <h2>绘制顺序</h2>
+          <button id="all" aria-pressed="true">显示全部</button>
+        </div>
+        <div id="parts"></div>
+        <p class="note">
+          选择部件可单独高亮，再点一次恢复。色块取自运动层的透明度，使用与试演相同的顶点着色器。
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>

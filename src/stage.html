@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大肥鱼 · 动态立绘试演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 322px;height:100dvh;background:#101b35;color:#f2f7ff;font:14px/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}button,textarea,input{font:inherit}button{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;border:0;border-radius:10px;background:#ffffff0c;min-height:37px;padding:6px 11px;white-space:nowrap;transition:.16s}button:hover{background:#ffffff1f}button:active{transform:translateY(1px)}button:focus-visible,textarea:focus-visible{outline:2px solid #8be9ff;outline-offset:2px}button[aria-pressed=true]{color:#9be5ff;background:#84d2ff22;box-shadow:inset 0 0 0 1px #83d7ff65}
+svg{flex:none;vertical-align:middle}main{position:relative;isolation:isolate;overflow:hidden;background:#b4e5f8}main[data-bg=sea]{background:radial-gradient(ellipse at 40% 44%,#f9feff 0,#d7f3ff 34%,#a1d6f2 72%,#78bce6)}
+#water{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(127deg,transparent 16%,#fff4 25%,transparent 32%,#fff2 38%,transparent 46%)}
+#water svg{position:absolute;bottom:0;width:100%;height:50%}
+#water i{position:absolute;display:block;border-radius:100%;border:1px solid #ffffff8c;box-shadow:inset 1px 2px 5px #fff8;background:radial-gradient(circle at 25% 19%,#fff9,transparent 23%);animation:float 13s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(10px,-35px)}}
+main:not([data-bg=sea]) #water,main.compare #cap{display:none}
+main[data-bg=paper]{background:#fff}main[data-bg=ink]{background:#111626}main[data-bg=grid]{background:repeating-conic-gradient(#e7ebf1 0 25%,#c0c7d4 0 50%) 0 0/34px 34px}
+canvas,#original{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#original{visibility:hidden;pointer-events:none}main.compare #original{visibility:visible}main.compare canvas{opacity:0}
+#zoom,.right,.stamp,#cap{position:absolute;display:flex;align-items:center;border-radius:15px;backdrop-filter:blur(16px)}
+#zoom,.right{top:20px;padding:4px;background:#12254b99;box-shadow:0 5px 22px #355d8620;gap:2px}
+#zoom{left:20px}.right{right:20px}main button{min-height:32px;font-size:13px;background:transparent}main button[aria-pressed=true]{box-shadow:none;background:#eef9ff;color:#172846}
+#expand{width:35px;padding:2px}#expand svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+#cap{left:50%;transform:translateX(-50%);bottom:44px;width:min(76%,770px);justify-content:center;flex-direction:column;gap:6px;text-align:center;padding:21px 28px 19px;background:linear-gradient(112deg,#11224ef5,#17375be6);box-shadow:0 10px 40px #15478444,inset 0 0 0 1px #ffffff3d;pointer-events:none}
+#cap b{position:absolute;top:-13px;display:block;width:100px;padding:2px 0 3px;background:#abebff;border-radius:24px;color:#162749;letter-spacing:.14em;font-weight:600}
+#text{font:500 clamp(16px,1.35vw,22px)/1.65 "Microsoft YaHei",sans-serif;letter-spacing:.045em;overflow-wrap:anywhere;max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stamp{left:20px;bottom:12px;font-size:11px;gap:8px;color:#243d66;font-weight:500;letter-spacing:.06em}
+[data-bg=ink] .stamp{color:#afd4ed}.stamp i{display:block;background:#1b91a9;width:7px;height:7px;border-radius:50%}
+#fault{position:absolute;top:25%;left:10%;right:10%;padding:16px;background:#162949;border-radius:10px}
+aside{overflow-y:auto;background:radial-gradient(ellipse at 95% 0,#1d395d 0,transparent 39%),linear-gradient(#182949,#101b33);padding:24px;scrollbar-width:thin;scrollbar-color:#415473 transparent;z-index:3}
+header{display:flex;align-items:center;gap:15px;margin-bottom:22px}header svg{width:50px;height:50px}
+small{font-size:11px;color:#9ccbe6;letter-spacing:.13em}h1{font-size:26px;line-height:1.3;font-weight:600;margin:0 0 3px;letter-spacing:.08em}
+h2{font-size:14px;display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;font-weight:500}
+h2 span,label,.notes{font-size:12px;color:#a1b5d0;font-weight:400}label{display:flex;align-items:center;gap:5px;cursor:pointer}input{accent-color:#8be5ff;margin:0}
+section{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}section button{font-size:13px}
+#auto{position:relative;overflow:hidden;font-weight:600;min-height:43px;background:linear-gradient(115deg,#9be8ff,#c1d9ff);color:#152c54;flex:1;box-shadow:none}
+#auto i{width:10px;height:10px;background:currentColor;border-radius:2px}
+#auto[aria-pressed=false] i{clip-path:polygon(0 0,100% 50%,0 100%);border-radius:0}
+#progress{position:absolute;bottom:0;left:0;right:0;transform-origin:left center;height:4px;background:#318ecf}
+.row{display:flex;gap:8px}.row button{font-size:13px}#faces{grid-template-columns:repeat(4,minmax(0,1fr))}
+#faces button{flex-direction:column;gap:6px;padding:9px 0 6px}#faces svg{width:29px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+textarea{background:#050f254a;border:1px solid #95bef02a;border-radius:10px;padding:10px 12px;color:#deedff;width:100%;resize:vertical;display:block;min-height:60px;line-height:1.65;font-size:13px}
+#say{width:100%;margin-top:7px;color:#b0e4ff}#bg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bg button{padding:5px 1px;gap:4px;font-size:12px}#bg i{width:12px;height:12px;border-radius:50%;background:var(--b);box-shadow:inset 0 0 0 1px #ffffff47}
+.notes{line-height:1.72;margin:19px 0 0;padding-top:14px;border-top:1px solid #a4caff27}
+#compare{user-select:none;touch-action:none}
+body.wide{grid-template-columns:1fr}body.wide aside{display:none}
+@media(min-height:910px){aside{padding-top:42px}h2{margin-top:30px}}
+@media(max-width:960px){body{grid-template-columns:minmax(0,1fr) 284px}aside{padding:18px}#zoom{left:12px}.right{right:12px}#zoom,.right{top:12px}main button{padding:4px 8px}#cap{width:88%}}
+@media(max-width:780px){body{display:block;height:auto}main{position:sticky;top:0;height:57dvh;z-index:5}body.wide main{height:100dvh}aside{padding:16px max(16px,6%);overflow:visible}header{margin-bottom:14px}h1{font-size:21px}header svg{width:39px;height:39px}#cap{width:93%;padding:14px 12px 9px;bottom:29px}#text{font-size:14px}#cap b{font-size:12px}#zoom,.right{top:8px;gap:0;padding:3px}#zoom{left:7px}.right{right:7px}.stamp{bottom:6px;left:12px;font-size:10px}main button{font-size:12px;min-height:30px;padding:3px 6px}#expand{width:27px}h2{margin-top:16px}section button{min-height:42px}}
+@media(max-width:390px){#zoom button,#pause{padding:3px 5px}.right{top:49px}#cap{border-radius:10px}}
+</style></head><body>
+<main class="compare" data-bg="sea">
+ <div id="water"><svg viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="ocean" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7ad4ed"/><stop offset="1" stop-color="#4d88c5"/></linearGradient></defs>
+ <path d="M0 95Q220 218 594 136T1200 140V500H0" fill="#ebfbff" opacity=".54"/>
+ <path d="M0 159C320 76 759 266 1200 77V500H0" fill="url(#ocean)" opacity=".51"/>
+ <path d="M0 115Q240 245 594 156T1200 148" fill="none" stroke="#fff" stroke-width="2" opacity=".66"/>
+ <path d="M0 236Q390 403 824 236T1260 229V500H0" fill="url(#ocean)" opacity=".61"/>
+ <path d="M0 340C280 260 748 470 1200 280V500H0" fill="#d5fbff" opacity=".22"/></svg></div>
+ <img alt="大肥鱼原画" id="original"><canvas id="screen" aria-label="大肥鱼动态立绘"></canvas>
+ <nav id="zoom" aria-label="镜头"><button data-cam="full">全身</button><button data-cam="half" aria-pressed="true">半身</button><button data-cam="face">面部</button><button data-cam="lip">口型</button></nav>
+ <div class="right"><button id="compare">按住看原画</button><button id="pause"><span id="playText">暂停</span></button><button id="expand" title="收起或展开控制栏" aria-label="收起或展开控制栏"><svg viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
+ <div id="cap" hidden><b>大肥鱼</b><span id="text"></span></div>
+ <div class="stamp"><i></i><span id="mark">载入立绘</span><span>·</span>2160 × 3840</div>
+ <div id="fault" hidden></div>
+</main>
+<aside>
+ <header><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#93dfff" opacity=".14"/><path d="M10 36C10 22 29 19 38 33Q44 39 49 30Q41 30 41 23Q48 21 51 26Q54 21 60 23Q60 30 53 31C50 53 10 55 10 36" fill="#a8e7ff"/><circle cx="19" cy="34" r="2" fill="#163655"/><path d="M26 44q6 5 6-5M25 21q-1-9-8-6M27 21q2-10 8-6" fill="none" stroke="#70bdfb" stroke-width="3.5" stroke-linecap="round"/></svg>
+ <div><h1>大肥鱼</h1><small>DEEPSEEK　/　动态立绘 01</small></div></header>
+ <div class="row"><button id="auto" aria-pressed="true"><i></i><span id="autoText">结束试演</span><span id="progress"></span></button><button id="speed">0.5× 慢放</button></div>
+ <h2>表情<label><input type="checkbox" checked id="follow">视线跟随</label></h2>
+ <section id="faces">
+ <button><svg viewBox="0 0 32 24"><path d="M4 9Q8 6 11 9M21 9Q24 6 28 9M8 9v3M24 9v3M13 16q3 3 6 0"/></svg>常态</button>
+ <button><svg viewBox="0 0 32 24"><path d="M4 6l7 2M21 8l7-2M5 11h6M21 11h6M13 17q4 2 8-2"/></svg>得意</button>
+ <button><svg viewBox="0 0 32 24"><path d="M6 8h4M22 8h4M4 12q-4 4 1 7M28 12q4 4-1 7M13 15q2-3 3 0q2-3 3 0"/></svg>干饭</button>
+ <button><svg viewBox="0 0 32 24"><path d="M4 10q3-7 7 0M21 10q3-7 7 0M11 14h10q-5 12-10 0Z"/></svg>开心</button>
+ </section>
+ <h2>动作</h2><section id="acts"><button data-act="nod">点头</button><button data-act="tilt">歪头</button><button data-act="shake">摇头</button><button data-act="wink">眨单眼</button><button data-act="eat">嚼一口</button><button data-act="tail">摆尾</button></section>
+ <h2>对白试读<span>仅口型 · 无配音</span></h2>
+ <textarea id="line" maxlength="128" rows="2" aria-label="试读台词">等我吃完这一口……唔，老板，你刚才问到哪儿啦？</textarea>
+ <div class="row"><button id="say"><span id="sayLabel">试读口型</span></button><button id="blink" style="margin-top:7px;min-width:78px">眨眼</button></div>
+ <h2>背景</h2>
+ <section id="bg"><button data-bg="sea" aria-pressed="true"><i style="--b:#87d4f4"></i>浅海</button><button data-bg="ink"><i style="--b:#10162b"></i>深色</button><button data-bg="paper"><i style="--b:#fff"></i>白底</button><button data-bg="grid"><i style="--b:linear-gradient(45deg,#a6b0bb 50%,white 50%)"></i>网格</button></section>
+ <p class="notes">滚轮缩放，拖动调整构图，双击复位。<br>点选表情或动作即可切换到自由预览。</p>
+</aside>
+<script>
+for(let n=1;n<=23;n++){
+ const b=document.createElement('i'),s=7+((n*57)%49);b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(n*31%98)+'%;top:'+(n*71%94+4)+'%;animation-delay:-'+(n%10)+'s;opacity:'+(n%7*.07+.16);document.getElementById('water').append(b);
+}
+const rig=/*DATA*/;
+</script>
+<script>/*ENGINE*/</script>
+</body></html>

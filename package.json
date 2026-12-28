@@ -1,0 +1,10 @@
+{
+  "name": "i-have-completely-solved-live2d",
+  "private": true,
+  "type": "commonjs",
+  "description": "A WebGL2 portrait rig, illustrated with Da Fei Yu.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

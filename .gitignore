@@ -1,0 +1,17 @@
+# Only publish the source, the geometry example and the README clip.
+/dist/
+/node_modules/
+/private/
+/api/
+/rig/
+/native/
+/proof/
+/master.png
+*.mp4
+*.mov
+*.webm
+*.zip
+.env*
+*.log
+.DS_Store
+Thumbs.db

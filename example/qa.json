@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "states": [
+      0,
+      1,
+      2,
+      3,
+      "nod",
+      "tilt",
+      "shake",
+      "wink",
+      "eat",
+      "tail"
+    ],
+    "auto": true,
+    "paused": true,
+    "speed": 0.5,
+    "cam": "full",
+    "bg": "ink",
+    "testSpeech": true,
+    "webgl": 0
+  },
+  "overflow": 0,
+  "errors": [],
+  "alphaAudit": {
+    "count": 180,
+    "low": 255,
+    "weak": 0,
+    "first": []
+  },
+  "compare": "passed",
+  "pause": "passed",
+  "textJawAndStop": "passed"
+}
