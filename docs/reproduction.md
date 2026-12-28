@@ -1,12 +1,12 @@
 # 复现与验收
 
-[返回首页](../README.md) · [生成与绑定](architecture.md) · [游戏接入](runtime.md)
+[返回首页](../README.md) · [在线查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh) · [生成与绑定](architecture.md) · [游戏接入](runtime.md) · [English](reproduction.en.md)
 
-## 下载仓库就能做的事
+## 在线体验与离线测试
 
-解压后直接用支持 WebGL2 的浏览器打开 [index.html](../index.html)。本地文件之间使用普通脚本引用，透明度遮罩也已内嵌。无需启动服务、登录或提供密钥。
+在支持 WebGL2 的浏览器中[打开查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh)即可使用。右上角可切换中英文。离线使用时，下载并解压仓库，双击 [index.html](../index.html)。本地文件之间使用普通脚本引用，透明度遮罩也已内嵌。无需启动服务、登录或提供密钥。
 
-![离线查看器。左侧按网格显示大肥鱼，右侧可选择部件、调整转头和摆尾等参数](../media/mesh.png)
+[![左侧按网格显示大肥鱼，右侧可选择部件、调整转头和摆尾等参数](../media/mesh.png)](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh)
 
 查看器复用 [R1 网格](../src/grid.js) 和 [顶点着色器](../src/head.vert.js)。[调试界面](../src/inspector.js) 使用合成的测试动作与单通道透明度遮罩。遮罩宽高分别取原裁片的四分之一向上取整，颜色由图例指定。小网格线在缩小时淡出，避免摩尔纹。可用它检查关节和绘制顺序，彩色贴图接缝仍要在完整播放器里看。
 
@@ -17,6 +17,15 @@ node --test
 ```
 
 测试覆盖部件与裁片范围、网格索引、遮罩对应关系、连续换脸、口型位布局、插值和停止条件。它们不依赖原画，也不会生成彩色分层。
+
+如需复测界面，可另装 Playwright 和 Chromium。若已设置 `BROWSER_PATH` 指向兼容浏览器，可跳过浏览器下载。[浏览器测试](../tools/check-inspector.cjs) 会检查双语切换、姿态和镜头、窄屏布局及 WebGL2 失效提示。前一条测试命令打开本地文件，后一条访问 GitHub Pages。
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tools/check-inspector.cjs
+node tools/check-inspector.cjs --live
+```
 
 ## 仅在持有 R1 制作源时重建彩色试演
 

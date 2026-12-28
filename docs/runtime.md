@@ -1,6 +1,6 @@
 # 游戏里的一帧是怎样画出来的
 
-[返回首页](../README.md) · [生成与绑定](architecture.md) · [复现与验收](reproduction.md)
+[返回首页](../README.md) · [在线查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh) · [生成与绑定](architecture.md) · [复现与验收](reproduction.md) · [English](runtime.en.md)
 
 《青霄恋华录》的制作手册第 03 章记录了从原生绑定试片到自研 WebGL2 实装的过程，第 04 章记录了口型生产。这里按最终游戏里的 `LivePortrait.tsx`、`Portrait.tsx`、`TwoFrameSpeech.ts` 和 `qx-live/live.js` 梳理。LiveRT、QX、Frost 分别出现在加载、播放器和渲染代码里。早期做过的 Cubism 试片没有进入这条运行路径。
 

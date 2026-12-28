@@ -1,6 +1,6 @@
 # 从一张定稿到 15 个运动部件
 
-[返回首页](../README.md) · [游戏接入](runtime.md) · [复现与验收](reproduction.md)
+[返回首页](../README.md) · [在线查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh) · [游戏接入](runtime.md) · [复现与验收](reproduction.md) · [English](architecture.en.md)
 
 如果只看一处，先看下巴。静止时，脸和颈部之间只有一条墨线。点头后，这条线要随脸移动，移开的位置还得露出一小段肤色。把线同时分给脸和脖子会出现双下巴，把它只分给脸又可能留下透明缝。
 

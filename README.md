@@ -1,10 +1,12 @@
 # I have completely solved live2D
 
+**[在线体验交互式网格查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh)** · **[Try the mesh inspector](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=en)** · [English README](docs/english.md)
+
 **大肥鱼说话的时候，盯住她嘴角那粒米。** 嘴巴张开，米粒跟着脸颊走。她低头时，手和碗一起动，领口留在肩上。
 
 ![大肥鱼的 WebGL2 试演实录，先眨单眼说话，再切全身歪头摆尾](media/dafeiyu.gif)
 
-*大肥鱼 R1 · 取自 26 秒无声试演 · 8.64 秒循环 · [单独播放 GIF](media/dafeiyu.gif) · [English](docs/english.md)*
+*大肥鱼 R1 · 取自 26 秒无声试演 · 8.64 秒循环 · [单独播放 GIF](media/dafeiyu.gif)*
 
 我们给视觉小说做了一套自研 **WebGL2 动态立绘**。从一张定稿出发，人工标出哪些像素该一起动，让生成模型补画运动时才会露出的部分，再由 GPU 实时完成小幅转头、呼吸、眨眼、口型和发梢随动。播放时无需生成模型或 Cubism SDK。
 
@@ -12,7 +14,7 @@
 
 ## 先动手拆一遍
 
-下载并解压仓库，双击 [index.html](index.html)。用支持 WebGL2 的浏览器即可，无需安装依赖或启动服务器。
+用支持 WebGL2 的浏览器[打开查看器](https://kishinamihakuno0111.github.io/I-have-completely-solved-live2D/?lang=zh)，无需下载。右上角可切换中英文，当前姿态和选中的部件会保留。也可以下载仓库，解压后双击 [index.html](index.html) 离线使用。
 
 1. 切到**头颈**，按**归零**，拖动**点头**。选中 `03 颈部`，看上颈跟头、颈底留在衣领里的过渡。
 2. 选中 `14 米粒`，来回拖动**转头**。米粒有自己的网格，嘴部的纹理采样碰不到它。
@@ -37,6 +39,14 @@
 [《青霄恋华录》的实装笔记](docs/runtime.md) 记录了多角色换装、50 Hz 配音口型、静态回退和帧率调度。上面的**大肥鱼 R1 是独立试演**，用文字和标点模拟说话节奏，尚未接入配音。两个版本共用设计方法，各自的绑定数据和驱动方式有区别。
 
 使用 Node.js 20 或更高版本运行 `node --test`，可在没有原画的情况下检查网格、换脸和口型逻辑。[复现说明](docs/reproduction.md) 给出了完整素材目录、重建命令、验收窗口和测试边界。
+
+## 中英文文档
+
+| 中文 | English |
+| --- | --- |
+| [生成与绑定](docs/architecture.md) | [Artwork and rigging](docs/architecture.en.md) |
+| [游戏运行时](docs/runtime.md) | [Game integration](docs/runtime.en.md) |
+| [复现与验收](docs/reproduction.md) | [Rebuilding and testing](docs/reproduction.en.md) |
 
 ## 素材与授权
 
